@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Secret Page</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+      color: white;
+    }
+
+    .container {
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 1s ease;
+    }
+
+    .show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    h1 {
+      font-size: 3rem;
+      background: linear-gradient(90deg, #00f5d4, #ff006e, #ffbe0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff006e; }
+      to { text-shadow: 0 0 25px #00f5d4; }
+    }
+
+    .loading {
+      font-size: 1.5rem;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .emoji {
+      position: absolute;
+      font-size: 2rem;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(-10vh);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="loading" id="loading">Loading secret content...</div>
+
+<div class="container" id="content">
+  <h1>5k Lang Sapat na Bro 😎💸</h1>
+</div>
+
+<script>
+  // Fake loading then reveal
+  setTimeout(() => {
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("content").classList.add("show");
+  }, 2500);
+
+  // Floating emojis
+  const emojis = ["💸","🔥","😎","💰","😂"];
+  setInterval(() => {
+    const e = document.createElement("div");
+    e.className = "emoji";
+    e.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+    e.style.left = Math.random() * 100 + "vw";
+    e.style.animationDuration = (3 + Math.random()*3) + "s";
+    document.body.appendChild(e);
+
+    setTimeout(() => e.remove(), 6000);
+  }, 500);
+</script>
+
+</body>
+</html>
